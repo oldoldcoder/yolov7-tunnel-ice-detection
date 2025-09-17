@@ -1,0 +1,58 @@
+# YOLOv7 隧道结冰检测配置文件
+
+# 数据路径配置
+data:
+  train: "data/images/train"
+  val: "data/images/val"
+  test: "data/images/test"
+  labels: "data/labels"
+  
+# 类别配置
+nc: 1  # 类别数量
+names: ['ice']  # 类别名称
+
+# 模型配置
+model:
+  name: "yolov7"
+  input_size: 640
+  num_classes: 1
+
+# 训练配置
+train:
+  epochs: 100
+  batch_size: 16
+  learning_rate: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  
+# 数据增强配置
+augmentation:
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.0
+
+# 推理配置
+inference:
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  max_det: 1000
+  device: "cuda"  # 或 "cpu"
+
+# 输出配置
+output:
+  save_dir: "runs/detect"
+  save_txt: true
+  save_conf: true
+  save_crop: false
